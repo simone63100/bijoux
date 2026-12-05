@@ -27,8 +27,8 @@ export const CINEMAS: Cinema[] = [
   { id: "farnese", called: "Il Farnese", city: "roma", name: "Farnese", lat: 41.8952, lng: 12.4727, url: "https://www.cinemafarnese.it/", source: "https://www.cinemafarnese.it/" },
   { id: "nuovo-sacher", called: "Il Nuovo Sacher", city: "roma", name: "Nuovo Sacher", lat: 41.8845, lng: 12.4724, url: "https://movieplayer.it/cinema/nuovo-sacher_1265/", source: "https://movieplayer.it/cinema/nuovo-sacher_1265/", todayOnly: true },
   { id: "eden", called: "L’Eden", city: "roma", name: "Eden Film Center", lat: 41.9086, lng: 12.4688, url: "https://movieplayer.it/cinema/eden-film-center_1237/", source: "https://movieplayer.it/cinema/eden-film-center_1237/", todayOnly: true },
-  { id: "intrastevere", called: "L’Intrastevere", city: "roma", name: "Intrastevere", lat: 41.8922, lng: 12.4686, url: "https://www.cinemadiroma.it/programmazione-cinema-intrastevere/", source: "https://movieplayer.it/cinema/intrastevere_1252/", todayOnly: true },
-  { id: "tibur", called: "Il Tibur", city: "roma", name: "Tibur", lat: 41.8973, lng: 12.515, url: "https://www.cinemadiroma.it/programmazione-cinema-tibur/", source: "https://movieplayer.it/cinema/tibur_1279/", todayOnly: true },
+  { id: "intrastevere", called: "L’Intrastevere", city: "roma", name: "Intrastevere", lat: 41.8922, lng: 12.4686, url: "https://www.cinemadiroma.it/programmazione-cinema-intrastevere/", source: "https://intrastevere.cdr.18tickets.it/" },
+  { id: "tibur", called: "Il Tibur", city: "roma", name: "Tibur", lat: 41.8973, lng: 12.515, url: "https://www.cinemadiroma.it/programmazione-cinema-tibur/", source: "https://tibur.cdr.18tickets.it/" },
   // Bologna — refs/bologna-ricognizione.md
   { id: "modernissimo-bo", called: "Il Modernissimo", city: "bologna", name: "Modernissimo", lat: 44.4943, lng: 11.3437, url: "https://cinetecadibologna.it/programmazione/", source: "https://modernissimo.cinetecabologna.18tickets.it/" },
   { id: "lumiere", called: "Il Lumière", city: "bologna", name: "Cinema Lumière", lat: 44.5023, lng: 11.3347, url: "https://cinetecadibologna.it/programmazione/", source: "https://lumiere.cinetecabologna.18tickets.it/" },

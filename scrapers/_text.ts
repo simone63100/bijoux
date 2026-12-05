@@ -3,6 +3,7 @@ const VO_PATTERNS = [
   /\bversione originale( con sottotitoli( in italiano)?)?/gi,
   /\blingua originale( sott\.? italiano)?/gi,
   /\|\s*film in [a-zà-ù]+/gi,
+  /\boriginal language\b/gi, // 18tickets of cinemadiroma.it: "Wild Horse Nine - Original Language"
 ];
 
 /**
@@ -41,7 +42,7 @@ function stripEdges(t: string): string {
 }
 
 const SPECIAL_HINT = /(anteprima|evento|ospit|regista in sala|incontro|introduzione|restaur|ried|classics|festival)/i;
-const VO_HINT = /(\bv\.?\s?o\b|versione originale|lingua originale|film in (inglese|francese|norvegese|spagnolo|tedesco|giapponese|coreano|[a-z]+ese)|sott\.? ?ita)/i;
+const VO_HINT = /(\bv\.?\s?o\b|versione originale|lingua originale|original language|film in (inglese|francese|norvegese|spagnolo|tedesco|giapponese|coreano|[a-z]+ese)|sott\.? ?ita)/i;
 
 export function decodeEntities(s: string): string {
   return s

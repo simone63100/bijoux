@@ -63,8 +63,8 @@ export const SCRAPERS: Record<CinemaId, ScraperDef> = {
   farnese: { id: "farnese", fixture: "farnese.html", format: "text", parse: (b) => farnese.parse(b, src("farnese")) },
   "nuovo-sacher": { id: "nuovo-sacher", fixture: "nuovo-sacher.html", format: "text", parse: (b, n) => parseMovieplayer(b, "nuovo-sacher", src("nuovo-sacher"), n) },
   eden: { id: "eden", fixture: "eden.html", format: "text", parse: (b, n) => parseMovieplayer(b, "eden", src("eden"), n) },
-  intrastevere: { id: "intrastevere", fixture: "intrastevere.html", format: "text", parse: (b, n) => parseMovieplayer(b, "intrastevere", src("intrastevere"), n) },
-  tibur: { id: "tibur", fixture: "tibur.html", format: "text", parse: (b, n) => parseMovieplayer(b, "tibur", src("tibur"), n) },
+  intrastevere: t18("intrastevere"),
+  tibur: t18("tibur"),
   // Bologna
   "modernissimo-bo": t18("modernissimo-bo"),
   lumiere: t18("lumiere"),

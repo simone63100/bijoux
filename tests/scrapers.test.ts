@@ -114,7 +114,7 @@ describe("scraper delle sale su fixture", () => {
   it("roma: 11 sale, 5 su 18tickets, 4 su movieplayer (solo oggi)", () => {
     const roma = CINEMAS.filter((c) => c.city === "roma");
     expect(roma).toHaveLength(11);
-    expect(roma.filter((c) => c.todayOnly).map((c) => c.id).sort()).toEqual(["eden", "intrastevere", "nuovo-sacher", "tibur"]);
+    expect(roma.filter((c) => c.todayOnly).map((c) => c.id).sort()).toEqual(["eden", "nuovo-sacher"]);
   });
 
   it("troisi: JSON-LD, orari di Roma, data e VOS tolte dal titolo", async () => {
@@ -189,6 +189,13 @@ describe("scraper delle sale su fixture", () => {
     for (const id of ["kappadue", "diamante"] as const) {
       expect(sanitize(SCRAPERS[id].parse(await load(`${id}.html`, "text"), now)).length).toBeGreaterThan(10);
     }
+  });
+
+  it("tibur e intrastevere: biglietteria 18tickets di cinemadiroma.it, \"- Original Language\" fuori dal titolo", async () => {
+    const intra = sanitize(SCRAPERS.intrastevere.parse(await load("intrastevere.html", "text"), FIXTURE_NOW));
+    expect(intra.some((r) => /original language/i.test(r.title))).toBe(false);
+    expect(intra.filter((r) => r.title === "Wild Horse Nine" && r.vo).length).toBeGreaterThan(0);
+    expect(new Set(sanitize(SCRAPERS.tibur.parse(await load("tibur.html", "text"), FIXTURE_NOW)).map((r) => r.startsAt.slice(0, 10))).size).toBeGreaterThanOrEqual(3);
   });
 
   it("la compagnia: settimana a schede, data dal bottone, V.O. dai crediti, niente [SALETTA] nel titolo", async () => {

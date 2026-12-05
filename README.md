@@ -1,5 +1,7 @@
 # Bijoux
 
+[![CI](https://github.com/simone63100/bijoux/actions/workflows/ci.yml/badge.svg)](https://github.com/simone63100/bijoux/actions/workflows/ci.yml)
+
 **What's on in arthouse cinemas near you, in one place.**
 
 Bijoux reads the listings of independent cinemas (Milan, Rome, Bologna, Naples and Bogotá) every day. It matches each title to the right film and shows everything as a poster wall: what's on tonight, near you, and what is about to leave the screens. If you link your Letterboxd account, it emails you when a film from your watchlist is about to disappear.

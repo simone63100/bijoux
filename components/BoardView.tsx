@@ -32,6 +32,9 @@ const TABS: [Tab, string][] = [
 ];
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** Size step for a long caption: the CSS lowers the type so a long title stays on two lines, three at most. */
+const lenClass = (s: string, m: number, l: number, xl: number) =>
+  s.length > xl ? "xl" : s.length > l ? "l" : s.length > m ? "m" : undefined;
 
 function Poster({ f, eager }: { f: BoardFilm; eager?: boolean }) {
   return f.poster ? (
@@ -300,7 +303,7 @@ export function BoardView({ board }: { board: Board }) {
   }, [sel]);
 
   // ---- swipe and wheel on the flow, swipe down on the panel header
-  const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  const drag = useRef<{ x: number; y: number; moved: boolean; t?: number } | null>(null);
   const wheel = useRef({ acc: 0, t: 0 });
   const onWheel = (e: React.WheelEvent) => {
     if (openFilm && !wide) return;
@@ -428,9 +431,11 @@ export function BoardView({ board }: { board: Board }) {
             onPointerMove={(e) => {
               const d = drag.current;
               if (!d || (openFilm && !wide)) return;
-              if (Math.abs(e.clientX - d.x) > 40) {
+              // one film per step, and a step at most every 320ms: a quick flick moves one film instead of five
+              // (TODO di Simone, 4 dic); a slow drag still walks the carousel film by film
+              if (Math.abs(e.clientX - d.x) > 48 && (!d.t || e.timeStamp - d.t > 320)) {
                 move(e.clientX < d.x ? 1 : -1);
-                drag.current = { x: e.clientX, y: e.clientY, moved: true };
+                drag.current = { x: e.clientX, y: e.clientY, moved: true, t: e.timeStamp };
               }
             }}
             onPointerUp={() => setTimeout(() => (drag.current = null), 0)}
@@ -561,12 +566,16 @@ export function BoardView({ board }: { board: Board }) {
 
         {cur && !openFilm && (
           <div className="info">
-            <h2 className="t disp">
+            <h2 className="t disp" data-len={lenClass(cur.f.title, 20, 30, 42)}>
               <button type="button" onClick={() => open(cur.f)}>
                 {cur.f.title}
               </button>
             </h2>
-            {cur.f.subtitle && <p className="t2">{cur.f.subtitle}</p>}
+            {cur.f.subtitle && (
+              <p className="t2" data-len={lenClass(cur.f.subtitle, 30, 999, 999)}>
+                {cur.f.subtitle}
+              </p>
+            )}
             {(cur.f.director || cur.f.year) && <p className="meta">{[cur.f.director, cur.f.year].filter(Boolean).join(", ")}</p>}
             {tab === "sala" && first ? (
               <p className="next times">

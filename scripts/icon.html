@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,900,100,1&display=block" rel="stylesheet">
+<style>*{margin:0}body{background:transparent}#i{width:512px;height:512px;background:#f78b43;border-radius:112px;display:grid;place-items:center}</style>
+</head><body>
+<div id="i"><svg viewBox="0 0 150 150" width="440" height="440">
+<defs><pattern id="s" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><rect width="10" height="10" fill="#ffd23f"/><rect width="5" height="10" fill="#f78b43"/></pattern></defs>
+<g id="g" font-family="Fraunces" font-size="130" font-weight="900" style="font-variation-settings:'SOFT' 100,'WONK' 1,'opsz' 144"></g>
+</svg></div>
+<script>
+// optical centring (TODO di Simone, 5 dic): ?dx=&dy= move the whole b, in viewBox units (1 unit = 2.93 px at 512)
+const q=new URLSearchParams(location.search),dx=+(q.get("dx")||0),dy=+(q.get("dy")||0);
+const g=document.getElementById("g"),d=10,at=i=>`x="${30+dx+(d-i)*0.8}" y="${118+dy+d-i}"`;
+let h="";for(let i=0;i<=d;i++)h+=`<text ${at(i)} fill="#b3121b" stroke="#b3121b" stroke-width="6" stroke-linejoin="round">b</text>`;
+for(let i=0;i<d;i++)h+=`<text ${at(i)} fill="url(#s)">b</text>`;
+h+=`<text x="${30+dx}" y="${118+dy}" fill="#fff" stroke="#b3121b" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke">b</text>`;
+g.innerHTML=h;
+</script></body></html>

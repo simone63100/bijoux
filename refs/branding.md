@@ -88,3 +88,10 @@ Regole d'uso: sull'arancio solo testo scuro (5.8:1), mai bianco (2.5:1). L'aranc
 - DreamHost: come costruire la palette (dreamhost.com/blog/build-your-color-palette)
 - WisdmLabs: neutri, almeno 4 valori (wisdmlabs.com)
 - Toptal, UX Planet, Wix Studio, Superhuman, LogRocket: regole per il dark mode
+
+## Controlli da Brandkit (6 dic, fatti da Claude)
+
+- **Logo a un colore e in negativo:** funziona. Simulato con lo scuro `#332b27` e il bianco caldo, togliendo arancio, rosso e giallo: la scritta resta leggibile con il solo contorno e ancora meglio con l'estrusione a righe.
+- **Logo a 24px:** l'icona (la "b") si legge, le righe si perdono ma non disturbano. La scritta intera a 24px di altezza si legge a fatica: in piccolo va usata la "b".
+- **Colori del logo:** il rosso `#b3121b` e il giallo `#ffd23f` non sono nella palette. Va bene finché restano solo nel logo.
+- **Font:** il sito ne carica 4. Fraunces solo per il logo (non conta), Corben per i titoli dei film, Newsreader per sottotitoli corsivi e testi in serif, Archivo per l'interfaccia. La regola chiede al massimo 2 famiglie: siamo a 3. Da decidere con Simone.

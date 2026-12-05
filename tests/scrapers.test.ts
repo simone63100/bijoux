@@ -191,6 +191,16 @@ describe("scraper delle sale su fixture", () => {
     }
   });
 
+  it("arcobaleno: settimane intere dal JSON di cinenauta.it, solo la sala 5066, (O.V.) letto come V.O.", async () => {
+    const rows = sanitize(SCRAPERS.arcobaleno.parse(await load("arcobaleno.html", "text"), FIXTURE_NOW));
+    expect(new Set(rows.map((r) => r.startsAt.slice(0, 10))).size).toBeGreaterThanOrEqual(5);
+    // il Ducale (5065) sta nella stessa pagina: "Ti Presento I Fotter" è solo lì
+    expect(rows.some((r) => /fotter/i.test(r.title))).toBe(false);
+    // "(O.V.) Fjord" domenica 6/12 21:15 → 20:15 UTC
+    expect(rows.find((r) => r.startsAt === "2026-12-06T20:15:00.000Z" && r.title === "Fjord")).toMatchObject({ vo: true, director: "Cristian Mungiu" });
+    expect(rows.some((r) => /^\(|4k$/i.test(r.title))).toBe(false);
+  });
+
   it("tibur e intrastevere: biglietteria 18tickets di cinemadiroma.it, \"- Original Language\" fuori dal titolo", async () => {
     const intra = sanitize(SCRAPERS.intrastevere.parse(await load("intrastevere.html", "text"), FIXTURE_NOW));
     expect(intra.some((r) => /original language/i.test(r.title))).toBe(false);

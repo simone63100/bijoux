@@ -16,6 +16,7 @@ import * as galliera from "./galliera";
 import * as lacompagnia from "./lacompagnia";
 import * as massimo from "./massimo";
 import * as cinemafiume from "./cinemafiume";
+import * as cinenauta from "./cinenauta";
 import * as godard from "./godard";
 import godardProgramme from "./__data__/godard.json";
 import * as palestrina from "./palestrina";
@@ -47,7 +48,7 @@ export const SCRAPERS: Record<CinemaId, ScraperDef> = {
   citylife: { id: "citylife", fixture: "citylife.html", format: "text", parse: (b) => parse18tickets(b, "citylife") },
   colosseo: { id: "colosseo", fixture: "colosseo.html", format: "text", parse: (b, n) => colosseo.parse(b, n, src("colosseo")) },
   beltrade: { id: "beltrade", fixture: "beltrade.ics", format: "text", parse: (b) => parseIcs(b, "beltrade", cinemaById("beltrade").url) },
-  arcobaleno: { id: "arcobaleno", fixture: "arcobaleno.html", format: "text", parse: (b, n) => parseMovieplayer(b, "arcobaleno", src("arcobaleno"), n) },
+  arcobaleno: { id: "arcobaleno", fixture: "arcobaleno.html", format: "text", parse: (b) => cinenauta.parse(b, "5066", "arcobaleno", src("arcobaleno")) },
   cinemino: { id: "cinemino", fixture: "cinemino.html", format: "text", parse: (b, n) => cinemino.parse(b, n, src("cinemino")) },
   ariosto: { id: "ariosto", fixture: "ariosto.html", format: "text", parse: (b) => parse18tickets(b, "ariosto") },
   centrale: { id: "centrale", fixture: "centrale.html", format: "text", parse: (b, n) => parseMovieplayer(b, "centrale", src("centrale"), n) },

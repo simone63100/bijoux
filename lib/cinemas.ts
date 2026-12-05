@@ -10,7 +10,7 @@ export const CINEMAS: Cinema[] = [
   { id: "citylife", called: "L’Anteo CityLife", city: "milano", name: "Anteo CityLife", lat: 45.4777, lng: 9.1563, url: "https://www.spaziocinema.info/", source: "https://citylife.spaziocinema.18tickets.it/" },
   { id: "colosseo", called: "Il Colosseo", city: "milano", name: "Colosseo", lat: 45.4578, lng: 9.2049, url: "https://www.ilregnodelcinema.com/colosseo/", source: "https://www.ilregnodelcinema.com/colosseo/" },
   { id: "beltrade", called: "Il Beltrade", city: "milano", name: "Beltrade", lat: 45.4972, lng: 9.2229, url: "https://bandhi.it/bah/beltrade/", source: "https://bandhi.it/bah/beltrade/wp-content/uploads/sites/2/beltrade.ics" },
-  { id: "arcobaleno", called: "L’Arcobaleno", city: "milano", name: "Arcobaleno", lat: 45.4791, lng: 9.2056, url: "https://movieplayer.it/cinema/arcobaleno-filmcenter_759/", source: "https://movieplayer.it/cinema/arcobaleno-filmcenter_759/", todayOnly: true },
+  { id: "arcobaleno", called: "L’Arcobaleno", city: "milano", name: "Arcobaleno", lat: 45.4791, lng: 9.2056, url: "https://www.cinenauta.it/", source: "https://www.cinenauta.it/" },
   { id: "cinemino", called: "Il Cinemino", city: "milano", name: "Cinemino", lat: 45.4532, lng: 9.2081, url: "https://www.ilcinemino.it/programmazione/", source: "https://www.ilcinemino.it/programmazione/" },
   { id: "ariosto", called: "L’Ariosto", city: "milano", name: "Ariosto", lat: 45.4693, lng: 9.1702, url: "https://www.spaziocinema.info/", source: "https://ariosto.spaziocinema.18tickets.it/" },
   { id: "centrale", called: "Il Centrale", city: "milano", name: "Centrale", lat: 45.4609, lng: 9.1847, url: "https://movieplayer.it/cinema/centrale_767/", source: "https://movieplayer.it/cinema/centrale_767/", todayOnly: true },

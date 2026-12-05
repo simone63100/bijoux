@@ -58,6 +58,28 @@ Attenzione: l'arancio della foto `#eb7432` è più scuro e più saturo del nostr
 
 Il grigio-azzurro `#ced8da` della foto è escluso (Simone, 6 dic).
 
+## Palette di Simone aggiustata con le regole (6 dic)
+
+Simone tiene la sua prova 1 e chiede di correggerla secondo le regole. Correzioni fatte da Claude (valori miei, misurati), immagine: `refs/palette-aggiustata.png`.
+
+| Ruolo | Prova 1 | Aggiustato | Perché |
+|---|---|---|---|
+| arancio, accento (10%) | `#f6843b` | `#f78b43` | quasi identico; si usa quello del logo per coerenza |
+| scuro, sfondo tema scuro (60%) | `#332727` | `#332b27` | stessa luce e saturazione, tinta spostata verso l'arancio: i neutri seguono la temperatura della palette |
+| scuro 2, superfici tema scuro (30%) | `#483334` | `#483b33` | come sopra; superficie più chiara dello sfondo = profondità senza ombre |
+| bianco caldo, sfondo tema chiaro (60%) | `#f3eeea` | `#f3eeea` | invariato |
+| ruggine, testo colorato e link | `#cf5828` | `#b14b22` | prima 3.6:1 sul bianco caldo (solo testo grande), ora 4.7:1 |
+
+Aggiunte che le regole chiedono:
+
+| Ruolo | Colore | Perché |
+|---|---|---|
+| testo secondario tema chiaro | `#78685e` | servono almeno 4 neutri; 4.6:1 sul bianco caldo |
+| superficie tema chiaro (30%) | `#e7dfda` | card e bordi su sfondo chiaro |
+| arancio per il tema scuro | `#e58f55` | accento meno saturo sullo scuro (non vibra); 5.5:1 sullo scuro |
+
+Regole d'uso: sull'arancio solo testo scuro (5.8:1), mai bianco (2.5:1). L'arancio non va usato come testo su fondo chiaro: per il testo colorato c'è la ruggine.
+
 ## Fonti
 
 - Adobe Express: componenti di una brand guideline e errori sui colori (adobe.com/express)

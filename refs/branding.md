@@ -49,7 +49,6 @@ Lettura: testo bianco su arancio non passa in nessuna delle due. Sull'arancio se
 | bianco caldo | `#f3ece8` |
 | caramello (opzionale) | `#865c48` |
 | grigio chiaro (opzionale) | `#e1e1df` |
-| grigio-azzurro (opzionale) | `#ced8da` |
 
 Dal sito Luxe: pesca per barre e footer `#fbe3d6`, accento `#ffa06c`.
 
@@ -57,7 +56,7 @@ Confronto visivo con la prova 1: `refs/palette-confronto.png`.
 
 Attenzione: l'arancio della foto `#eb7432` è più scuro e più saturo del nostro `#f78b43`, mentre Simone ha chiesto di schiarire. L'arancio più vicino a quella richiesta è il pesca `#ffa06c` del sito Luxe. Da decidere.
 
-Domanda aperta: il grigio-azzurro `#ced8da` va tenuto o escluso?
+Il grigio-azzurro `#ced8da` della foto è escluso (Simone, 6 dic).
 
 ## Fonti
 
